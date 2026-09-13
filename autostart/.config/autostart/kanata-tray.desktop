@@ -1,0 +1,8 @@
+[Desktop Entry]
+Name=Kanata tray
+Comment=Tray icon for Kanata
+Exec=env KANATA_TRAY_LOG_DIR=/tmp kanata-tray
+Terminal=false
+Type=Application
+Icon=kanata
+X-GNOME-Autostart-enabled=true

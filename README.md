@@ -101,6 +101,43 @@ then use GNU stow to create symlinks
 $ stow [insert folder name]
 ```
 
+### Linux (Arch / CachyOS)
+
+The rest of this README (Requirements above included) is macOS-specific. For a fresh Arch/CachyOS install, run [install-linux.sh](install-linux.sh) instead — it installs everything listed in [linux-packages.md](linux-packages.md) (pacman, AUR via paru, Flatpak, and a couple of vendor install scripts) and stows the Linux-relevant dotfiles packages for you.
+
+```
+$ ./install-linux.sh
+```
+
+A few things it can't do for you:
+
+#### Cider
+
+Cider ships from its own pacman repo, which needs its GPG key trusted before it can be installed:
+
+https://cider.sh/
+
+```
+curl -s https://repo.cider.sh/ARCH-GPG-KEY | sudo pacman-key --add -
+sudo pacman-key --lsign-key A0CD6B993438E22634450CDD2A236C3F42A61682
+sudo tee -a /etc/pacman.conf <<'EOF'
+
+# Cider Collective Repository
+[cidercollective]
+SigLevel = Required TrustedOnly
+Server = https://repo.cider.sh/arch
+EOF
+sudo pacman -Sy cider
+```
+
+#### Logins
+
+Log in to the following manually after install:
+- [Proton Pass](https://proton.me/pass)
+- [Zen Browser](https://zen-browser.app)
+- [Discord](https://discord.com/)
+- GitHub — `gh auth login`
+
 ## Other Software and GUI Apps
 
 ### 1Password

@@ -1,0 +1,10 @@
+[Desktop Entry]
+Name=PipeWeaver
+Comment=Pipeweaver tray daemon
+Exec=/usr/bin/flatpak run --branch=master --arch=x86_64 --command=pipeweaver-daemon io.github.pipeweaver --background
+Icon=io.github.pipeweaver
+Terminal=false
+Type=Application
+Categories=Audio;Settings
+StartupNotify=false
+X-GNOME-Autostart-enabled=true
