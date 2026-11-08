@@ -55,3 +55,6 @@ fi
 ZSH_HIGHLIGHT_STYLES[path]=none
 ZSH_HIGHLIGHT_STYLES[path_prefix]=none
 
+
+# opencode
+export PATH=/home/samhamer/.opencode/bin:$PATH

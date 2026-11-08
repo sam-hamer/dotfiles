@@ -9,6 +9,7 @@ obsidian
 proton-pass
 protonplus
 zen-browser-bin
+thunar
 
 #### CLI/Terminal
 bat
