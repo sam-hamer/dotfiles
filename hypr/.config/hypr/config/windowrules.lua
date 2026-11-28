@@ -19,7 +19,8 @@ local gamingWorkspace = "3"
 hl.window_rule({ match = { content = "game" }, workspace = gamingWorkspace })
 hl.window_rule({ match = { xdg_tag = "^(.*game.*)$" }, workspace = gamingWorkspace, fullscreen_state = 2, content = "game", sync_fullscreen = true })
 hl.window_rule({ match = { class = gamingApps }, workspace = gamingWorkspace })
-hl.window_rule({ match = { class = "^(steam)$", title = "^(Friends List)$" }, float = true })
+-- Float every Steam window except the main client (friends, settings, game properties titled "<Game Name>", etc.)
+hl.window_rule({ match = { class = "^(steam)$", title = "negative:^(Steam)$" }, float = true })
 hl.window_rule({ match = { class = "^(steam)$", title = "^(Launching\\.{3})$" }, float = true, center = true, workspace = gamingWorkspace })
 hl.window_rule({
     match = {
@@ -56,8 +57,9 @@ hl.window_rule({ match = { class = "^(.*satty.*)$", title = "^(Satty)$" }, min_s
 hl.window_rule({ match = { class = "^(dev\\.)?(noctalia\\.Noctalia(\\.Settings)?)$" }, float = true, size = { "monitor_w*0.70", "monitor_h*0.70" } })
 hl.window_rule({
     match = {
-        class = "^(org\\.kde\\.dolphin)$",
-        title = "negative:^(Moving.*|Create New.*|Extract.*|Compress.*|Copying.*|Progress.*|Configure.*|Properties.*|Choose\\sApplication.*)$",
+        -- Thunar's main window is titled "<folder> - Thunar"; dialogs (properties, progress, rename, etc.) aren't
+        class = "^([Tt]hunar|org\\.xfce\\.[Tt]hunar)$",
+        title = "^(.* - Thunar)$",
     },
     float = true,
     size = { "max(monitor_w, monitor_h)*0.50", "min(monitor_w, monitor_h)*0.55" },
