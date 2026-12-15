@@ -134,7 +134,7 @@ hl.bind(mainMod .. " + V", hl.dsp.exec_cmd(noctCall .. "panel-toggle clipboard")
 hl.bind(mainMod .. " + A", hl.dsp.exec_cmd(noctCall .. "panel-toggle control-center notifications"))
 
 -- hl.bind("CONTROL + Space", hl.dsp.pass({ window = "class:^(Handy)$" }))
-hl.bind("CONTROL + Space", hl.dsp.exec_cmd("pkill -USR2 -x handy"))
+hl.bind("ALT + Space", hl.dsp.exec_cmd("pkill -USR2 -x handy"))
 
 
 -------------------------------

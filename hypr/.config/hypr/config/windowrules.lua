@@ -116,3 +116,20 @@ hl.window_rule({
     },
     no_focus = true,
 })
+
+-- Handy dictation overlay: bottom centre, no chrome, never takes focus
+hl.window_rule({
+    name             = "handy-overlay",
+    match            = { class = "^(Handy)$", title = "^(Recording)$" },
+    float            = true,
+    center           = false, -- undo the global "center floating windows" rule
+    move             = { "(monitor_w - window_w)*0.5", "monitor_h - window_h" },
+    suppress_event   = "maximize x11configurerequest", -- stop Handy moving it back after it opens
+    pin              = true,
+    no_focus         = true,
+    no_initial_focus = true,
+    border_size      = 0,
+    no_shadow        = true,
+    no_blur          = true,
+    no_anim          = true,
+})

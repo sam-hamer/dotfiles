@@ -3,6 +3,6 @@ Type=Application
 Version=1.0
 Name=Handy
 Comment=Handystartup script
-Exec=/home/samhamer/.local/bin/Handy_0.9.6_amd64.AppImage 
+Exec=/home/samhamer/Applications/Handy_0.9.6_amd64.AppImage 
 StartupNotify=false
 Terminal=false

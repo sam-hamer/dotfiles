@@ -58,3 +58,6 @@ ZSH_HIGHLIGHT_STYLES[path_prefix]=none
 
 # opencode
 export PATH=/home/samhamer/.opencode/bin:$PATH
+# >>> omo installer >>>
+export PATH="/home/samhamer/.local/bin:$PATH"
+# <<< omo installer <<<
