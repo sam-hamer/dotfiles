@@ -1,3 +1,6 @@
+# User-installed programs, so Hyprland binds can call them by name
+export PATH="$HOME/.local/bin:$PATH"
+
 export BROWSER=zen-browser
 export TERM=xterm-kitty
 export QT_QPA_PLATFORM="wayland;xcb"

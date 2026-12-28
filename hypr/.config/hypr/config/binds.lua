@@ -78,6 +78,7 @@ hl.bind(mainMod .. " + code:86", function() zoomfunction(0.3) end, { repeating =
 ------------------
 
 hl.bind(hyperMod .. " + T",     hl.dsp.exec_cmd(launchPrefix .. TERMINAL))
+hl.bind(hyperMod .. " + A",     hl.dsp.exec_cmd(launchPrefix .. "claude-desktop"))
 hl.bind(hyperMod .. " + F",          hl.dsp.exec_cmd(launchPrefix .. FILE_MANAGER))
 hl.bind(hyperMod .. " + C",          hl.dsp.exec_cmd(launchPrefix .. EDITOR))
 hl.bind(hyperMod .. " + K",          hl.dsp.exec_cmd(launchPrefix .. CALCULATOR))
@@ -87,7 +88,7 @@ hl.bind(hyperMod .. " + D",          hl.dsp.exec_cmd(launchPrefix .. "discord"))
 hl.bind(hyperMod .. " + N",          hl.dsp.exec_cmd(launchPrefix .. "obsidian"))
 hl.bind(hyperMod .. " + P",          hl.dsp.exec_cmd(launchPrefix .. "cider"))
 hl.bind(hyperMod .. " + SLASH",          hl.dsp.exec_cmd(launchPrefix .. "proton-pass"))
-hl.bind("CONTROL + SHIFT + Escape", hl.dsp.exec_cmd(launchPrefix .. TERMINAL .. " -e btop"))
+hl.bind("CONTROL + SHIFT + Escape", hl.dsp.exec_cmd(launchPrefix .. "ghostty -e btop"))
 hl.bind(hyperMod .. " + COMMA",          hl.dsp.exec_cmd(noctCall .. "settings-toggle"))
 hl.bind(hyperMod .. " + X",          hl.dsp.exec_cmd(noctCall .. "panel-toggle control-center"))
 hl.bind(mainMod .. " + Space",      hl.dsp.exec_cmd(noctCall .. "panel-toggle launcher"))

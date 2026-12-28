@@ -1,6 +1,6 @@
 -- Hyprland default apps
 
-TERMINAL     = "ghostty"
+TERMINAL     = "herdr-app"
 FILE_MANAGER = "thunar"
 BROWSER      = "zen-browser"
 EDITOR       = "code"
