@@ -1,0 +1,20 @@
+# https://docs.noctalia.dev/umbriel/input/
+
+[input]
+middle_click_paste = false
+tiled_edge_resize = true
+
+[input.keyboard]
+numlock_toggle = true
+
+[input.mouse]
+accel_profile = "flat"
+
+# Focus follows the mouse as in Hyprland, but only a click raises a window.
+[input.focus]
+follows_mouse = "sloppy"
+hover_raises = false
+
+[input.cursor]
+theme = "Bibata-Modern-Ice"
+size = 24

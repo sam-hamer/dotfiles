@@ -1,0 +1,18 @@
+# https://docs.noctalia.dev/umbriel/configuration/#general
+# autostart, xwayland* and [environment] need a new login to take effect.
+# kanata-tray, Handy, opendeck and pipeweaver start through ~/.config/autostart.
+
+[general]
+autostart = ["noctalia", "xhost +SI:localuser:root"]
+mod_key = "Super"
+show_cheatsheet = false                 # Super+Shift+F1 opens it
+xwayland_native_resolution = true       # sharp X11 apps at 1.25 scale
+
+# Umbriel does not read ~/.config/uwsm/env, so the parts it needs are repeated here.
+[environment]
+BROWSER = "zen-browser"
+QT_QPA_PLATFORM = "wayland;xcb"
+QT_QPA_PLATFORMTHEME = "qt6ct"
+ELECTRON_OZONE_PLATFORM_HINT = "auto"
+SSH_AUTH_SOCK = "/run/user/1000/pass-cli-ssh-agent.sock"
+PROTON_PASS_LINUX_KEYRING = "dbus"

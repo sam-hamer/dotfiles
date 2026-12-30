@@ -1,0 +1,153 @@
+# https://docs.noctalia.dev/umbriel/window-rules/
+# Later rules win. Run `umbriel windows` to see app IDs.
+# Sizes are fractions of the monitor's usable area. Windows open centered.
+
+# ---- Default size ------------------------------------------------------------
+# 80% for every normal window. A rule can't be undone by a later one, so apps that
+# should keep their own size are listed in the (?!...) part.
+[[window_rule]]
+match.app_id = '^(?!([Hh]andy|steam|steam_app_.*|gamescope|.*\.exe|.*[Ll]auncher.*|.*swash|.*portal.*|.*dialog.*|dev\.noctalia\..*Picker|dev\.noctalia\.UmbrielShortcuts)$).+'
+match.is_dialog = false
+default_floating_size = { width = 0.8, height = 0.8 }
+
+# ---- App sizes ---------------------------------------------------------------
+# File managers
+[[window_rule]]
+match.app_id = '^(dev\.noctalia\.luciole|[Tt]hunar|org\.xfce\.[Tt]hunar)$'
+match.is_dialog = false
+default_floating_size = { width = 0.5, height = 0.55 }
+
+[[window_rule]]
+match.app_id = '[Cc]alc'
+default_floating = true
+default_floating_size = { width = 0.17, height = 0.43 }
+
+[[window_rule]]
+match.app_id = '^org\.kde\.ark$'
+default_floating_size = { width = 0.4, height = 0.4 }
+
+[[window_rule]]
+match.app_id = '^(dev\.)?noctalia\.Noctalia(\.Settings)?$'
+default_floating = true
+default_floating_size = { width = 0.7, height = 0.7 }
+
+# Settings utilities
+[[window_rule]]
+match.app_id = '^(kvantummanager|qt[56]ct|nwg-look|org\.pulseaudio\.pavucontrol|blueman-manager|nm-applet|nm-connection-editor)$'
+default_floating = true
+default_floating_size = { width = 0.5, height = 0.6 }
+
+[[window_rule]]
+match.app_id = 'swash$'
+default_floating = true
+
+[[window_rule]]
+match.app_id = '^steam$'
+match.title = '^Steam$'
+default_floating_size = { width = 0.8, height = 0.8 }
+
+# File pickers and other common dialogs, which also float in dwindle
+[[window_rule]]
+match.title = '^(Open|Open File|Authentication Required|Add Folder to Workspace|Choose Files|Save As|Confirm to replace files|File Operation Progress|File Upload.*|Choose wallpaper.*)$'
+default_floating = true
+default_floating_size = { width = 0.45, height = 0.55 }
+
+[[window_rule]]
+match.title = '^[Pp]icture[- ]?[Ii]n[- ]?[Pp]icture'
+default_floating = true
+default_pinned = true
+default_floating_size = { width = 0.25, height = 0.25 }
+default_position = { x = 20, y = 20, anchor = "bottom_right" }
+title_bar = "off"
+
+# ---- Opacity and blur --------------------------------------------------------
+[[window_rule]]
+blur = true
+opacity = 0.95
+
+[[window_rule]]
+match.is_focused = false
+opacity = 0.85
+
+[[window_rule]]
+match.app_id = '^(firefox|zen|kitty|ghostty|com\.mitchellh\.ghostty|Alacritty|[Kk]onsole|mpv|org\.kde\.haruna|org\.kde\.gwenview|.*plex.*|.*vlc.*|steam_app_.*|gamescope|.*swash)$'
+opacity = 1.0
+
+[[window_rule]]
+match.title = '^[Pp]icture[- ]?[Ii]n[- ]?[Pp]icture'
+opacity = 1.0
+
+# ---- Gaming (workspace 3) ----------------------------------------------------
+[[window_rule]]
+match.app_id = '^(steam_app_.*|gamescope)$'
+default_workspace = "3"
+title_bar = "off"
+vrr = "fullscreen"
+
+[[window_rule]]
+match.content_type = "game"
+default_workspace = "3"
+vrr = "fullscreen"
+
+[[window_rule]]
+match.content_type = "video"
+vrr = "fullscreen"
+
+# Titled game windows open fullscreen. Untitled ones are usually splash screens.
+[[window_rule]]
+match.app_id = '^(steam_app_.*|gamescope)$'
+match.title = '^(?!.*\\home\\).+'
+default_fullscreen = true
+
+[[window_rule]]
+match.app_id = '^steam$'
+match.title = '^Launching\.\.\.$'
+default_workspace = "3"
+
+# Launchers and Windows apps open on the primary monitor at their own size
+[[window_rule]]
+match.app_id = '(\.exe$|[Ll]auncher)'
+default_output = "DP-2"
+
+# ---- Handy dictation overlay -------------------------------------------------
+[[window_rule]]
+match.app_id = '^[Hh]andy$'
+match.title = '^Recording$'
+default_floating = true
+default_pinned = true
+default_focused = false
+default_position = { x = 0, y = 0, anchor = "bottom" }
+title_bar = "off"
+border_width = 0
+shadow = false
+blur = false
+opacity = 1.0
+
+# ---- Umbriel and Steam popups, from Umbriel's stock config --------------------
+[[window_rule]]
+match.app_id = '^dev\.noctalia\.UmbrielSharePicker$'
+default_floating = true
+default_floating_size_px = { width = 800, height = 600 }
+
+[[window_rule]]
+match.app_id = '^dev\.noctalia\.UmbrielShortcuts$'
+default_floating = true
+default_floating_size_px = { width = 940, height = 640 }
+
+[[window_rule]]
+match.title = '^notificationtoasts_.+_desktop'
+default_position = { x = 0, y = 0, anchor = "bottom_right" }
+default_focused = false
+default_pinned = true
+title_bar = "off"
+
+# ---- Blur behind Noctalia's bar, dock and panels -----------------------------
+[[layer_rule]]
+match.namespace = '^noctalia-(bar-[^"]+|notification|dock|panel|attached-panel|osd|window-switcher|desktop-widget-[^"]*)$'
+blur = true
+blur_ignore_alpha = 0.3
+blur_popups = true
+
+[[layer_rule]]
+match.namespace = '^noctalia-(notification|dock|panel|attached-panel|osd|window-switcher)$'
+blur_optimized = false

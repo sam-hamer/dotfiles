@@ -1,0 +1,120 @@
+# https://docs.noctalia.dev/umbriel/keybinds/  |  https://docs.noctalia.dev/umbriel/actions/
+# Mod = Super.  Hyper (Caps Lock through kanata) = Ctrl+Mod+Alt.
+# This table replaces all of Umbriel's default binds.
+
+[keybinds]
+
+# Quick launch (Hyper)
+"Ctrl+Mod+Alt+T" = { action = "spawn herdr-app", repeat = false }
+"Ctrl+Mod+Alt+A" = { action = "spawn claude-desktop", repeat = false }
+"Ctrl+Mod+Alt+F" = { action = "spawn luciole", repeat = false }
+"Ctrl+Mod+Alt+C" = { action = "spawn code", repeat = false }
+"Ctrl+Mod+Alt+K" = { action = "spawn gnome-calculator", repeat = false }
+"Ctrl+Mod+Alt+B" = { action = "spawn zen-browser", repeat = false }
+"Ctrl+Mod+Alt+D" = { action = "spawn discord", repeat = false }
+"Ctrl+Mod+Alt+N" = { action = "spawn obsidian", repeat = false }
+"Ctrl+Mod+Alt+P" = { action = "spawn cider", repeat = false }
+"Ctrl+Mod+Alt+Slash" = { action = "spawn proton-pass", repeat = false }
+"XF86Calculator" = { action = "spawn gnome-calculator", repeat = false }
+"Ctrl+Shift+Escape" = { action = "spawn ghostty -e btop", repeat = false }
+
+# Noctalia
+"Mod+Space" = { action = "spawn noctalia msg panel-toggle launcher", repeat = false }
+"Ctrl+Mod+Alt+Period" = { action = "spawn noctalia msg panel-toggle launcher /emo", repeat = false }
+"Ctrl+Mod+Alt+Comma" = { action = "spawn noctalia msg settings-toggle", repeat = false }
+"Ctrl+Mod+Alt+X" = { action = "spawn noctalia msg panel-toggle control-center", repeat = false }
+"Mod+A" = { action = "spawn noctalia msg panel-toggle control-center notifications", repeat = false }
+"Mod+V" = { action = "spawn noctalia msg panel-toggle clipboard", repeat = false }
+"Mod+Shift+W" = { action = "spawn noctalia msg panel-toggle wallpaper", repeat = false }
+"Mod+Shift+Escape" = { action = "spawn noctalia msg panel-toggle session", repeat = false }
+"Ctrl+Mod+Alt+L" = { action = "spawn noctalia msg session lock", repeat = false }
+"Alt+Tab" = { action = "spawn noctalia msg window-switcher hold", repeat = false }
+"Alt+Shift+Tab" = { action = "spawn noctalia msg window-switcher hold reverse", repeat = false }
+
+# Screenshots and utilities
+"Ctrl+Mod+Alt+S" = { action = "spawn noctalia msg screenshot-region", repeat = false }
+"Mod+Print" = { action = "spawn noctalia msg screenshot-fullscreen", repeat = false }
+"Mod+P" = { action = "spawn hyprpicker -a -n", repeat = false }
+"Alt+Space" = { action = "spawn pkill -USR2 -x handy", repeat = false }
+
+# Windows
+"Mod+W" = { action = "window-close", repeat = false }
+"Mod+Q" = { action = "window-close", repeat = false }
+"Mod+Shift+Q" = { action = "window-kill", repeat = false }
+"Mod+D" = { action = "window-toggle-maximize", repeat = false }
+"Mod+F" = { action = "window-toggle-fullscreen", repeat = false }
+"Mod+Alt+Space" = { action = "window-toggle-floating", repeat = false }
+
+# Focus (left and right continue onto the other monitor)
+"Mod+Left" = { action = "window-focus-or-output-left" }
+"Mod+H" = { action = "window-focus-or-output-left" }
+"Mod+Right" = { action = "window-focus-or-output-right" }
+"Mod+L" = { action = "window-focus-or-output-right" }
+"Mod+Up" = { action = "window-focus-up" }
+"Mod+K" = { action = "window-focus-up" }
+"Mod+Down" = { action = "window-focus-down" }
+"Mod+J" = { action = "window-focus-down" }
+
+# Snap to half of the monitor, or send to the other monitor
+"Mod+Shift+Left" = { action = "window-set-region left", repeat = false }
+"Mod+Shift+H" = { action = "window-set-region left", repeat = false }
+"Mod+Shift+Right" = { action = "window-set-region right", repeat = false }
+"Mod+Shift+L" = { action = "window-set-region right", repeat = false }
+"Mod+Shift+Up" = { action = "window-set-region top", repeat = false }
+"Mod+Shift+K" = { action = "window-set-region top", repeat = false }
+"Mod+Shift+Down" = { action = "window-set-region bottom", repeat = false }
+"Mod+Shift+J" = { action = "window-set-region bottom", repeat = false }
+"Mod+Ctrl+Shift+Left" = { action = "window-move-to-output-left", repeat = false }
+"Mod+Ctrl+Shift+Right" = { action = "window-move-to-output-right", repeat = false }
+
+# Workspaces (1-3 right monitor, 4-6 left monitor)
+"Mod+1" = { action = "workspace-switch 1", repeat = false }
+"Mod+2" = { action = "workspace-switch 2", repeat = false }
+"Mod+3" = { action = "workspace-switch 3", repeat = false }
+"Mod+4" = { action = "workspace-switch 4", repeat = false }
+"Mod+5" = { action = "workspace-switch 5", repeat = false }
+"Mod+6" = { action = "workspace-switch 6", repeat = false }
+"Mod+Shift+1" = { action = "window-move-to-workspace 1", repeat = false }
+"Mod+Shift+2" = { action = "window-move-to-workspace 2", repeat = false }
+"Mod+Shift+3" = { action = "window-move-to-workspace 3", repeat = false }
+"Mod+Shift+4" = { action = "window-move-to-workspace 4", repeat = false }
+"Mod+Shift+5" = { action = "window-move-to-workspace 5", repeat = false }
+"Mod+Shift+6" = { action = "window-move-to-workspace 6", repeat = false }
+"Mod+Ctrl+Right" = { action = "workspace-next", repeat = false }
+"Mod+Ctrl+Left" = { action = "workspace-previous", repeat = false }
+"Mod+WheelUp" = { action = "workspace-previous", cooldown_ms = 150 }
+"Mod+WheelDown" = { action = "workspace-next", cooldown_ms = 150 }
+"Mod+Ctrl+WheelUp" = { action = "workspace-next", cooldown_ms = 150 }
+"Mod+Ctrl+WheelDown" = { action = "workspace-previous", cooldown_ms = 150 }
+
+# Scratchpad (Super+Shift+S also takes a window back out)
+"Mod+S" = { action = "scratchpad-toggle", repeat = false }
+"Mod+Shift+S" = { action = "window-toggle-scratchpad", repeat = false }
+
+# Zoom
+"Mod+Minus" = { action = "zoom-out" }
+"Mod+KP_Subtract" = { action = "zoom-out" }
+"Mod+Equal" = { action = "zoom-in" }
+"Mod+KP_Add" = { action = "zoom-in" }
+
+# Umbriel extras, not in the Hyprland config
+"Mod+O" = { action = "overview-toggle", repeat = false }
+"Mod+C" = { action = "window-center", repeat = false }
+"Mod+R" = { action = "window-clear-region", repeat = false }
+"Mod+M" = { action = "window-minimize", repeat = false }
+"Mod+Shift+M" = { action = "window-restore-minimized", repeat = false }
+"Mod+T" = { action = "workspace-set-layout toggle stacking dwindle", repeat = false }
+"Mod+Shift+F1" = { action = "cheatsheet-toggle", repeat = false }
+"Mod+Ctrl+Escape" = { action = "shortcuts-inhibit-toggle", repeat = false, allow_when_inhibited = true }
+
+# Media, volume and brightness
+"XF86AudioRaiseVolume" = { action = "spawn noctalia msg volume-up", allow_when_locked = true }
+"XF86AudioLowerVolume" = { action = "spawn noctalia msg volume-down", allow_when_locked = true }
+"XF86AudioMute" = { action = "spawn noctalia msg volume-mute", allow_when_locked = true, repeat = false }
+"XF86AudioMicMute" = { action = "spawn noctalia msg mic-mute", allow_when_locked = true, repeat = false }
+"XF86AudioPlay" = { action = "spawn noctalia msg media toggle", allow_when_locked = true, repeat = false }
+"XF86AudioPause" = { action = "spawn noctalia msg media toggle", allow_when_locked = true, repeat = false }
+"XF86AudioNext" = { action = "spawn noctalia msg media next", allow_when_locked = true, repeat = false }
+"XF86AudioPrev" = { action = "spawn noctalia msg media previous", allow_when_locked = true, repeat = false }
+"XF86MonBrightnessUp" = { action = "spawn noctalia msg brightness-up", allow_when_locked = true }
+"XF86MonBrightnessDown" = { action = "spawn noctalia msg brightness-down", allow_when_locked = true }

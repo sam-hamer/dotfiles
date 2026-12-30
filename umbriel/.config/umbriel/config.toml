@@ -1,0 +1,19 @@
+# Umbriel configuration, ported from ~/.config/hypr
+# Docs:  https://docs.noctalia.dev/umbriel/
+# Check: umbriel config validate
+# Saving any of these files applies it immediately, except where a key says it needs a restart.
+
+[include]
+files = [
+    "config/general.toml",
+    "config/monitors.toml",
+    "config/layout.toml",
+    "config/appearance.toml",
+    "config/input.toml",
+    "config/keybinds.toml",
+    "config/windowrules.toml",
+]
+
+# Wallpaper colors, written by Noctalia once its Umbriel template is enabled.
+[include.optional]
+files = ["noctalia.toml"]

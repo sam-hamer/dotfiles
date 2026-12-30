@@ -1,0 +1,17 @@
+# https://docs.noctalia.dev/umbriel/layout-stacking/
+
+[layout]
+mode = "stacking"
+gap = 8
+
+# Drag a window to an edge for a half, or to a corner for a quarter.
+# The gap set in monitors.toml makes this work on the edge between the monitors too.
+[layout.stacking]
+drop_zones = true
+
+[layout.stacking.drop_zone_actions]
+top = "maximize"
+
+# Only used after Super+T switches a workspace to dwindle.
+[layout.dwindle]
+preserve_split = true

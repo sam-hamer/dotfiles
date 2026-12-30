@@ -1,0 +1,30 @@
+# Loaded only in an Umbriel session: config.toml includes desktops/$XDG_CURRENT_DESKTOP.toml
+# https://docs.noctalia.dev/noctalia/dock/
+
+# Hidden until the pointer rests on the bottom edge.
+[dock]
+enabled = true
+auto_hide = true
+smart_auto_hide = false             # true also keeps it visible on empty workspaces
+auto_hide_reveal_delay_ms = 150
+reserve_space = false
+pinned = [
+    "dev.noctalia.luciole",
+    "zen",
+    "herdr-app",
+    "com.microsoft.VSCode",
+    "com.anthropic.Claude",
+    "obsidian",
+    "discord",
+    "cider",
+]
+
+# Style from cachyos-noctalia-settings
+magnification = false
+icon_size = 48
+inactive_scale = 1.0
+inactive_opacity = 1.0
+item_spacing = 10
+radius = 20
+margin_edge = 14
+background_opacity = 0.9

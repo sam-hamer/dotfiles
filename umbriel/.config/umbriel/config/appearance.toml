@@ -1,0 +1,13 @@
+# https://docs.noctalia.dev/umbriel/appearance/
+
+[appearance]
+border_width = 2
+corner_radius = 10
+
+[appearance.title_bar]
+mode = "on"                         # "off" hides them, "forced" shows them on every app
+
+[appearance.blur]
+enabled = true
+radius = 5
+passes = 3

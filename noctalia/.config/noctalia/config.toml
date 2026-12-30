@@ -1,3 +1,7 @@
+# Settings for one compositor only live in desktops/
+[include]
+files = [ "desktops/$XDG_CURRENT_DESKTOP.toml" ]
+
 [accessibility]
 ui_scale = 1.20
 
