@@ -19,3 +19,13 @@ files = [
 # Wallpaper colors, written by Noctalia once its Umbriel template is enabled.
 [include.optional]
 files = ["noctalia.toml"]
+
+# Noctalia paints the close button in the accent color. Keep it white so the accent stays rare.
+[colors.title_bar]
+close = "#EAEAEAFF"
+close_glyph = "#000000FF"
+close_glyph_hover = "#000000FF"
+
+# Noctalia's unfocused border is too dark to see on a black wallpaper.
+[colors.border]
+unfocused = "#3A3A3AFF"

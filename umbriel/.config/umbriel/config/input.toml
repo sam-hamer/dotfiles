@@ -10,10 +10,11 @@ numlock_toggle = true
 [input.mouse]
 accel_profile = "flat"
 
-# Focus follows the mouse as in Hyprland, but only a click raises a window.
+# Focus follows the mouse as in Hyprland, but only a click or keybind raises a window.
 [input.focus]
 follows_mouse = "sloppy"
 hover_raises = false
+refocus_raises = false              # switching monitor or workspace focuses without raising
 
 [input.cursor]
 theme = "Bibata-Modern-Ice"

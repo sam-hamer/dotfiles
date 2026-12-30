@@ -2,9 +2,11 @@
 
 [appearance]
 border_width = 2
-corner_radius = 10
+corner_radius = 0
 
 [appearance.title_bar]
+button_corner_radius = 0
+button_glyph = "always"             # "hover" shows the icons only under the pointer
 mode = "on"                         # "off" hides them, "forced" shows them on every app
 
 [appearance.blur]

@@ -1,0 +1,6 @@
+# https://docs.noctalia.dev/luciole/configuration/
+# Colors come from Noctalia (colors.toml). Changes made in Luciole's Settings go to settings.toml and win over this.
+schema_version = 1
+
+[browser]
+corner_radius_scale = 0.0

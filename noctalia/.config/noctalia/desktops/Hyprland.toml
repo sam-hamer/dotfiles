@@ -1,6 +1,10 @@
 # Loaded only in a Hyprland session: config.toml includes desktops/$XDG_CURRENT_DESKTOP.toml
 # Bar and widgets, combining the old config.toml with the changes made in Noctalia's settings window.
 
+[theme]
+source = "wallpaper"
+wallpaper_scheme = "m3-tonal-spot"
+
 [bar.default]
 center = [ "weather", "spacer_3", "workspaces", "spacer_2", "media" ]
 concave_edge_corners = false

@@ -1,4 +1,15 @@
 # Loaded only in an Umbriel session: config.toml includes desktops/$XDG_CURRENT_DESKTOP.toml
+
+# ---- Theme: one-bit ----------------------------------------------------------
+# Black, white and grey, after the luna and ouranos wallpapers. Colors are in palettes/one-bit.json.
+# The accent is the "tertiary" and "error" roles only: focused workspace, urgent items, errors, terminal cursor.
+[theme]
+source = "custom"
+custom_palette = "one-bit"
+
+[shell]
+corner_radius_scale = 0.0
+
 # https://docs.noctalia.dev/noctalia/dock/
 
 # Hidden until the pointer rests on the bottom edge.
@@ -25,9 +36,14 @@ icon_size = 48
 inactive_scale = 1.0
 inactive_opacity = 1.0
 item_spacing = 10
-radius = 20
+radius = 0
+radius_top_left = 0
+radius_top_right = 0
+radius_bottom_left = 0
+radius_bottom_right = 0
 margin_edge = 14
-background_opacity = 0.9
+background_opacity = 0.94
+border_width = 1.0
 
 # ---- Bar, from cachyos-noctalia-settings ----
 # Keep the three groups legible over light and dark wallpapers.
@@ -40,6 +56,14 @@ padding = 0
 background_opacity = 0.0
 compositor_blur = false
 shadow = false
+radius = 0
+radius_top_left = 0
+radius_top_right = 0
+radius_bottom_left = 0
+radius_bottom_right = 0
+capsule_radius = 0.0
+capsule_padding = 3                 # how far the hover highlight reaches past an icon
+capsule_border = "outline_variant"
 capsule_thickness = 0.88
 scale = 1.15
 start = ["group:desktop", "active_window"]
@@ -51,6 +75,8 @@ id = "desktop"
 members = ["launcher", "workspaces", "shortcuts"]
 fill = "surface"
 opacity = 0.94
+border = "outline_variant"
+radius = 0.0
 padding = 12
 widget_spacing = 10
 
@@ -59,24 +85,34 @@ id = "time"
 members = ["date", "clock"]
 fill = "surface"
 opacity = 0.94
+border = "outline_variant"
+radius = 0.0
 padding = 14
 widget_spacing = 10
 
 [[bar.default.capsule_group]]
 id = "status"
-members = ["tray", "keyboard_layout", "notifications", "network", "bluetooth", "volume", "battery", "control-center"]
+members = ["edge_start", "tray", "keyboard_layout", "notifications", "network", "bluetooth", "volume", "battery", "control-center", "edge_end"]
 fill = "surface"
 opacity = 0.94
-padding = 12
+border = "outline_variant"
+radius = 0.0
+padding = 3                         # also sizes the tray's hover highlight
 widget_spacing = 6
 
 # ---- Bar widgets, from cachyos-noctalia-settings (12-hour clock) ----
 [widget.launcher]
-custom_image = "/usr/share/icons/cachyos.svg"
+glyph = "planet"
+color = "primary"
 scale = 1.35
 
 [widget.workspaces]
-style = "focus_hint"
+style = "regular"                   # the only style with square pills
+capsule_radius = 0.0
+focused_color = "tertiary"
+occupied_color = "secondary"
+empty_color = "outline_variant"
+focused_output_only = true          # the accent marks one monitor at a time
 
 [widget.shortcuts]
 type = "custom_button"
@@ -89,6 +125,7 @@ left = "exec umbriel msg cheatsheet-toggle"
 
 [widget.active_window]
 max_length = 170
+capsule_padding = 6
 capsule = true
 capsule_fill = "surface"
 capsule_opacity = 0.94
@@ -102,6 +139,15 @@ color = "on_surface_variant"
 format = "{:%-I:%M %p}"
 color = "primary"
 
+# Keep space at both ends of the status group, whose own padding is small.
+[widget.edge_start]
+type = "spacer"
+length = 3
+
+[widget.edge_end]
+type = "spacer"
+length = 3
+
 [widget.keyboard_layout]
 hide_when_single_layout = true
 
@@ -110,6 +156,7 @@ hide_when_no_media = true
 peek = true
 capsule = true
 capsule_fill = "surface"
+capsule_padding = 6
 
 [widget.network]
 show_label = false
