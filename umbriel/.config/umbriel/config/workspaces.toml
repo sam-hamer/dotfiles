@@ -1,0 +1,17 @@
+# https://docs.noctalia.dev/umbriel/scratchpads/
+# From cachyos-umbriel-settings. The workspaces themselves are listed in monitors.toml.
+
+# Super+S opens a terminal when no windows have been set aside.
+[[scratchpad]]
+name = "quick"
+spawn_when_empty = "ghostty"
+hide_when_empty = true
+capture_launches = false
+layout.mode = "dwindle"
+layout.struts = { left = 160, right = 160, top = 84, bottom = 84 }
+
+# Super+O
+[overview]
+zoom = 0.75
+background_blur = false
+workspace_wallpaper = true

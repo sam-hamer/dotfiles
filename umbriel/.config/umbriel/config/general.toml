@@ -12,7 +12,7 @@ xwayland_native_resolution = true       # sharp X11 apps at 1.25 scale
 [environment]
 BROWSER = "zen-browser"
 QT_QPA_PLATFORM = "wayland;xcb"
-QT_QPA_PLATFORMTHEME = "qt6ct"
+QT_QPA_PLATFORMTHEME = "xdgdesktopportal"   # Qt apps use Luciole's file picker. "qt6ct" restores qt6ct theming
 ELECTRON_OZONE_PLATFORM_HINT = "auto"
 SSH_AUTH_SOCK = "/run/user/1000/pass-cli-ssh-agent.sock"
 PROTON_PASS_LINUX_KEYRING = "dbus"

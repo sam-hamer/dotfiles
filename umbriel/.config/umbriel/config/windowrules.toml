@@ -1,14 +1,16 @@
 # https://docs.noctalia.dev/umbriel/window-rules/
 # Later rules win. Run `umbriel windows` to see app IDs.
-# Sizes are fractions of the monitor's usable area. Windows open centered.
+# Sizes are fractions of the monitor's usable area. default_position keeps windows exactly
+# centered; without it Umbriel shifts a new window that would cover another one.
 
 # ---- Default size ------------------------------------------------------------
-# 80% for every normal window. A rule can't be undone by a later one, so apps that
+# 90% for every normal window. A rule can't be undone by a later one, so apps that
 # should keep their own size are listed in the (?!...) part.
 [[window_rule]]
 match.app_id = '^(?!([Hh]andy|steam|steam_app_.*|gamescope|.*\.exe|.*[Ll]auncher.*|.*swash|.*portal.*|.*dialog.*|dev\.noctalia\..*Picker|dev\.noctalia\.UmbrielShortcuts)$).+'
 match.is_dialog = false
-default_floating_size = { width = 0.8, height = 0.8 }
+default_floating_size = { width = 0.9, height = 0.9 }
+default_position = { x = 0, y = 0, anchor = "center" }
 
 # ---- App sizes ---------------------------------------------------------------
 # File managers
@@ -44,7 +46,8 @@ default_floating = true
 [[window_rule]]
 match.app_id = '^steam$'
 match.title = '^Steam$'
-default_floating_size = { width = 0.8, height = 0.8 }
+default_floating_size = { width = 0.9, height = 0.9 }
+default_position = { x = 0, y = 0, anchor = "center" }
 
 # File pickers and other common dialogs, which also float in dwindle
 [[window_rule]]

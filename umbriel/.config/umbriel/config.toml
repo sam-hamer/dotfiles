@@ -9,6 +9,8 @@ files = [
     "config/monitors.toml",
     "config/layout.toml",
     "config/appearance.toml",
+    "config/animations.toml",
+    "config/workspaces.toml",
     "config/input.toml",
     "config/keybinds.toml",
     "config/windowrules.toml",

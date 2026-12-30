@@ -88,8 +88,8 @@
 "Mod+Ctrl+WheelDown" = { action = "workspace-previous", cooldown_ms = 150 }
 
 # Scratchpad (Super+Shift+S also takes a window back out)
-"Mod+S" = { action = "scratchpad-toggle", repeat = false }
-"Mod+Shift+S" = { action = "window-toggle-scratchpad", repeat = false }
+"Mod+S" = { action = "scratchpad-toggle quick", repeat = false }
+"Mod+Shift+S" = { action = "window-toggle-scratchpad quick", repeat = false }
 
 # Zoom
 "Mod+Minus" = { action = "zoom-out" }

@@ -28,3 +28,104 @@ item_spacing = 10
 radius = 20
 margin_edge = 14
 background_opacity = 0.9
+
+# ---- Bar, from cachyos-noctalia-settings ----
+# Keep the three groups legible over light and dark wallpapers.
+[bar.default]
+position = "top"
+thickness = 46
+margin_edge = 8
+margin_ends = 12
+padding = 0
+background_opacity = 0.0
+compositor_blur = false
+shadow = false
+capsule_thickness = 0.88
+scale = 1.15
+start = ["group:desktop", "active_window"]
+center = ["group:time"]
+end = ["media", "group:status", "session"]
+
+[[bar.default.capsule_group]]
+id = "desktop"
+members = ["launcher", "workspaces", "shortcuts"]
+fill = "surface"
+opacity = 0.94
+padding = 12
+widget_spacing = 10
+
+[[bar.default.capsule_group]]
+id = "time"
+members = ["date", "clock"]
+fill = "surface"
+opacity = 0.94
+padding = 14
+widget_spacing = 10
+
+[[bar.default.capsule_group]]
+id = "status"
+members = ["tray", "keyboard_layout", "notifications", "network", "bluetooth", "volume", "battery", "control-center"]
+fill = "surface"
+opacity = 0.94
+padding = 12
+widget_spacing = 6
+
+# ---- Bar widgets, from cachyos-noctalia-settings (12-hour clock) ----
+[widget.launcher]
+custom_image = "/usr/share/icons/cachyos.svg"
+scale = 1.35
+
+[widget.workspaces]
+style = "focus_hint"
+
+[widget.shortcuts]
+type = "custom_button"
+glyph = "keyboard"
+tooltip = "Super + Shift + F1"
+color = "secondary"
+
+[widget.shortcuts.actions]
+left = "exec umbriel msg cheatsheet-toggle"
+
+[widget.active_window]
+max_length = 170
+capsule = true
+capsule_fill = "surface"
+capsule_opacity = 0.94
+
+[widget.date]
+type = "clock"
+format = "{:%a %d %b}"
+color = "on_surface_variant"
+
+[widget.clock]
+format = "{:%-I:%M %p}"
+color = "primary"
+
+[widget.keyboard_layout]
+hide_when_single_layout = true
+
+[widget.media]
+hide_when_no_media = true
+peek = true
+capsule = true
+capsule_fill = "surface"
+
+[widget.network]
+show_label = false
+
+[widget.bluetooth]
+hide_when_no_connected_device = true
+
+[widget.volume]
+peek = true
+
+[widget.control-center]
+glyph = "adjustments-horizontal"
+color = "primary"
+
+[widget.session]
+color = "primary"
+capsule = true
+capsule_fill = "surface"
+capsule_padding = 9

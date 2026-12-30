@@ -1,1 +1,87 @@
 # Loaded only in a Hyprland session: config.toml includes desktops/$XDG_CURRENT_DESKTOP.toml
+# Bar and widgets, combining the old config.toml with the changes made in Noctalia's settings window.
+
+[bar.default]
+center = [ "weather", "spacer_3", "workspaces", "spacer_2", "media" ]
+concave_edge_corners = false
+end = [ "tray", "network", "volume", "spacer_1", "clock", "notifications" ]
+margin_edge = 5
+margin_ends = 10
+radius_bottom_left = 12
+radius_bottom_right = 12
+radius_top_left = 12
+radius_top_right = 12
+scale = 1.1
+start = [ "session", "spacer_1", "group:g1" ]
+thickness = 35
+background_opacity = 0.34
+
+[[bar.default.capsule_group]]
+border = ""
+fill = "on_secondary"
+id = "g1"
+members = [ "temp", "sysmon_2", "sysmon_3" ]
+opacity = 1.0
+padding = 6.0
+
+[widget.clock]
+color = "secondary"
+format = "{:%b %d %-I:%M %p}"
+
+[widget.launcher]
+color = "secondary"
+
+[widget.media]
+hide_when_no_media = true
+title_scroll = "on_hover"
+
+[widget.network]
+color = "secondary"
+
+[widget.notifications]
+color = "secondary"
+
+[widget.session]
+color = "error"
+
+[widget.spacer_1]
+type = "spacer"
+
+[widget.temp]
+show_value = false
+
+[widget.sysmon_2]
+glyph = "gpu-usage"
+show_value = false
+stat = "gpu_temp"
+type = "sysmon"
+
+[widget.sysmon_3]
+glyph = "cpu-2"
+stat = "ram_used"
+type = "sysmon"
+
+[widget.tray]
+capsule = false
+capsule_fill = "on_secondary"
+
+[widget.volume]
+color = "secondary"
+
+[widget.workspaces]
+active_pill_size = 2.5
+capsule = true
+capsule_fill = "on_primary"
+inactive_pill_size = 1.0
+pill_scale = 0.8
+show_labels = true
+anchor = true
+
+[widget.spacer_2]
+type = "spacer"
+
+[widget.spacer_3]
+type = "spacer"
+
+[widget.weather]
+show_condition = false
