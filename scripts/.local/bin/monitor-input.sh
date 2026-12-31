@@ -25,8 +25,8 @@ declare -A INPUTS=(
 
 # --- short aliases -> DRM connector ------------------------------------------
 declare -A MONITORS=(
-	[1]=HDMI-A-1
-	[2]=DP-1
+	[1]=DP-1 # left
+	[2]=DP-2 # right
 )
 
 DDCUTIL=${DDCUTIL:-ddcutil}
@@ -49,10 +49,18 @@ ddc() {
 
 # --- connector -> bus --------------------------------------------------------
 
-# Fast path: kernel-provided link. Absent on drivers that don't register the
+# Fast path: kernel-provided buses. Absent on drivers that don't register the
 # connector's I2C adapter (e.g. the nvidia proprietary driver).
+# DisplayPort talks DDC over its AUX channel, which is an i2c-N directory inside
+# the connector. On amdgpu the ddc link also exists for DP, but points to a
+# hardware bus where no monitor answers, so AUX has to come first.
 bus_from_sysfs() {
 	local conn=$1 link dev
+	for dev in /sys/class/drm/card*-"$conn"/i2c-*; do
+		[[ -d $dev ]] || continue
+		printf '%s\n' "${dev##*/i2c-}"
+		return 0
+	done
 	for link in /sys/class/drm/card*-"$conn"/ddc; do
 		[[ -e $link ]] || continue
 		dev=$(basename "$(readlink -f "$link")") # i2c-N
@@ -159,9 +167,10 @@ refresh)
 debug)
 	printf 'sysfs connectors:\n'
 	ls -d /sys/class/drm/card*-* 2>/dev/null | sed 's|^|  |'
-	printf 'sysfs ddc links:\n'
-	find /sys/class/drm -maxdepth 2 -name ddc 2>/dev/null |
-		while read -r l; do printf '  %s -> %s\n' "$l" "$(readlink -f "$l")"; done
+	printf 'sysfs AUX buses and ddc links:\n'
+	for l in /sys/class/drm/card*-*/i2c-* /sys/class/drm/card*-*/ddc; do
+		[[ -e $l ]] && printf '  %s -> %s\n' "$l" "$(basename "$(readlink -f "$l")")"
+	done
 	printf 'cache (%s):\n' "$CACHE"
 	if [[ -s $CACHE ]]; then sed 's|^|  |' "$CACHE"; else printf '  (empty)\n'; fi
 	printf 'resolution:\n'

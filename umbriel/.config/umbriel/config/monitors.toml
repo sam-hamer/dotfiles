@@ -1,5 +1,5 @@
 # https://docs.noctalia.dev/umbriel/outputs/
-# Named workspaces: 1-3 live on DP-2, 4-6 on HDMI-A-2, always present.
+# Named workspaces: 1-3 live on DP-2, 4-6 on DP-1, always present.
 
 # Right monitor (primary)
 [output.DP-2]
@@ -13,8 +13,8 @@ workspaces = ["1", "2", "3"]
 # Flush with the right one would be -3072. The extra 10 px is a gap that stops the pointer at
 # the shared edge until you push through quickly, and lets drop zones there trigger at once.
 # Wider gap = harder to cross. -3072 turns it off.
-[output.HDMI-A-2]
-mode = "3840x2160@120"
+[output.DP-1]
+mode = "3840x2160@143.99"
 position = [-3082, 0]
 scale = 1.25
 workspaces = ["4", "5", "6"]
